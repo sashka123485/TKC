@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Система вызова</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50, #4a235a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            margin-bottom: 40px;
+            font-size: 28px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .keys-info {
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        .key-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .key {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .key:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .key:active {
+            transform: scale(0.95);
+            background: #4caf50;
+        }
+
+        .key.pressed {
+            background: #4caf50;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .call-button {
+            padding: 15px 40px;
+            font-size: 18px;
+            background: linear-gradient(to right, #ff5252, #ff4081);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 66, 66, 0.3);
+        }
+
+        .call-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 66, 66, 0.4);
+        }
+
+        .call-button:disabled {
+            background: #9e9e9e;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        #result {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff5252;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Система экстренного вызова</h1>
+
+        <div class="keys-info">
+            Нажмите экранные клавиши <strong>Т</strong>, <strong>Ц</strong>, <strong>К</strong> в любом порядке,<br>
+            затем нажмите кнопку «Вызов»
+        </div>
+
+        <div class="key-display">
+            <div class="key" onclick="pressKey('Т')">Т</div>
+            <div class="key" onclick="pressKey('Ц')">Ц</div>
+            <div class="key" onclick="pressKey('К')">К</div>
+        </div>
+
+        <button class="call-button" id="callBtn" onclick="handleCall()" disabled>Вызов</button>
+
+        <div id="result">За вами выехало ФСБ</div>
+    </div>
+
+    <script>
+        // Отслеживаем нажатые клавиши
+        const pressedKeys = new Set();
+        const requiredKeys = ['Т', 'Ц', 'К'];
+
+        function pressKey(key) {
+            // Если клавиша уже нажата, не делаем ничего
+            if (pressedKeys.has(key)) return;
+
+            // Добавляем клавишу в набор нажатых
+            pressedKeys.add(key);
+
+            // Подсвечиваем нажатую клавишу
+            event.target.classList.add('pressed');
+
+            // Активируем кнопку вызова, если нажаты все три клавиши
+            if (pressedKeys.size === 3) {
+                document.getElementById('callBtn').disabled = false;
+            }
+        }
+
+        function handleCall() {
+            // Показываем сообщение
+            document.getElementById('result').style.display = 'block';
+
+            // Переходим в Telegram к пользователю bebebe9k
+            window.location.href = 'https://t.me/bebebe9k';
+
+            // Сбрасываем состояние для нового вызова
+            resetSystem();
+        }
+
+        function resetSystem() {
+            // Через 3 секунды сбрасываем систему
+            setTimeout(() => {
+                pressedKeys.clear();
+                document.querySelectorAll('.key').forEach(key => {
+                    key.classList.remove('pressed');
+                });
+                document.getElementById('callBtn').disabled = true;
+                document.getElementById('result').style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
